@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZETRIX GAMER | Insta OSINT Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: rgba(0, 0, 0, 0.6);
+        padding: 30px;
+        border-radius: 15px;
+        width: 420px;
+        box-shadow: 0 0 25px rgba(0,255,255,0.2);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 5px;
+        color: #00ffff;
+    }
+
+    .subtitle {
+        text-align: center;
+        font-size: 13px;
+        opacity: 0.8;
+        margin-bottom: 25px;
+    }
+
+    input, textarea, select, button {
+        width: 100%;
+        margin-bottom: 15px;
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+    }
+
+    input, textarea, select {
+        background: #111;
+        color: #fff;
+    }
+
+    button {
+        background: linear-gradient(90deg, #00ffff, #00c3ff);
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        opacity: 0.8;
+        transform: scale(1.03);
+    }
+
+    .report {
+        background: #111;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 20px;
+        display: none;
+    }
+
+    .risk {
+        color: #ff4d4d;
+    }
+
+    .safe {
+        color: #00ff99;
+    }
+
+    footer {
+        text-align: center;
+        font-size: 11px;
+        opacity: 0.6;
+        margin-top: 15px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ZETRIX GAMER</h1>
+    <div class="subtitle">Instagram OSINT & Privacy Checker</div>
+
+    <input type="text" id="username" placeholder="Instagram Username">
+    <textarea id="bio" placeholder="Bio (copy & paste from profile)"></textarea>
+
+    <select id="privacy">
+        <option value="public">Public Account</option>
+        <option value="private">Private Account</option>
+    </select>
+
+    <button onclick="analyze()">Analyze Account</button>
+
+    <div class="report" id="report"></div>
+
+    <footer>
+        Educational Tool • Ethical Use Only  
+        <br>© ZETRIX GAMER
+    </footer>
+</div>
+
+<script>
+function analyze() {
+    const bio = document.getElementById("bio").value;
+    const privacy = document.getElementById("privacy").value;
+    const report = document.getElementById("report");
+
+    let risks = [];
+
+    if (bio.match(/[0-9]{10,}/)) {
+        risks.push("Possible phone number exposed");
+    }
+
+    if (bio.includes("@")) {
+        risks.push("Possible email address exposed");
+    }
+
+    if (bio.includes("http") || bio.includes("www")) {
+        risks.push("External link found in bio");
+    }
+
+    report.style.display = "block";
+    report.innerHTML = `<h3>Security Report</h3>`;
+
+    report.innerHTML += `<p>🔒 Account Type: <b>${privacy}</b></p>`;
+
+    if (risks.length > 0) {
+        report.innerHTML += `<p class="risk">⚠ Risks Found:</p><ul>`;
+        risks.forEach(r => {
+            report.innerHTML += `<li class="risk">${r}</li>`;
+        });
+        report.innerHTML += `</ul>`;
+    } else {
+        report.innerHTML += `<p class="safe">✅ No obvious privacy risks detected</p>`;
+    }
+
+    report.innerHTML += `
+        <p><b>Security Tips:</b></p>
+        <ul>
+            <li>Remove sensitive info from bio</li>
+            <li>Enable 2FA</li>
+            <li>Use private account if personal</li>
+        </ul>
+    `;
+}
+</script>
+
+</body>
+</html>
